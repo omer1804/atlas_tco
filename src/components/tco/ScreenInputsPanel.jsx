@@ -1,7 +1,6 @@
 import React, { useState } from "react";
-import { AlertCircle, Download } from "lucide-react";
+import { AlertCircle } from "lucide-react";
 import { SCREEN_MAX_COLORS, getScreenCPP } from "./competitorCalculations";
-import { exportScreenTablesToExcel } from "../../utils/exportScreenTables";
 
 export default function ScreenInputsPanel({ runLength, numColors, onRunLengthChange, onNumColorsChange, fabric, laborCostPerHr, onLaborCostChange }) {
   const [laborInput, setLaborInput] = useState(laborCostPerHr ?? 20);
@@ -10,14 +9,8 @@ export default function ScreenInputsPanel({ runLength, numColors, onRunLengthCha
 
   return (
     <div className="bg-white rounded-2xl border border-slate-100 shadow-sm overflow-hidden">
-      <div className="px-5 py-3 border-b border-slate-100 flex items-center justify-between">
+      <div className="px-5 py-3 border-b border-slate-100">
         <h4 className="text-sm font-semibold text-slate-800">Screen Printing Parameters</h4>
-        <button
-          onClick={exportScreenTablesToExcel}
-          className="flex items-center gap-1 text-xs text-purple-600 hover:text-purple-800"
-        >
-          <Download className="w-3.5 h-3.5" /> Export tables
-        </button>
       </div>
       <div className="p-4 space-y-4">
         <div className="rounded-xl p-3 bg-amber-50 border border-amber-100 flex gap-2 text-xs text-amber-700">
