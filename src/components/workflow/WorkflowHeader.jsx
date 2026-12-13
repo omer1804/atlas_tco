@@ -14,7 +14,7 @@ export default function WorkflowHeader() {
             <Factory className="h-4 w-4" /> Print factory
           </p>
           <h1 className="mt-1 font-display text-[2.6rem] font-semibold leading-none sm:text-6xl">Workflow Simulator</h1>
-          <p className="mt-2 max-w-xl text-sm leading-relaxed text-factory-muted">Build and staff your production lines, then see how many shirts each workflow finishes in the same shift.</p>
+          <p className="mt-2 max-w-xl text-sm leading-relaxed text-factory-muted">Configure stations and operators, then compare how many shirts each workflow finishes across the same shifts.</p>
         </div>
         <div className="inline-flex items-center gap-2 border border-factory-border bg-factory-surface px-3 py-2 font-mono text-xs font-semibold">
           <span className="text-factory-mint">DTG</span><span className="text-factory-muted">VS</span><span className="text-factory-amber">DTF</span>

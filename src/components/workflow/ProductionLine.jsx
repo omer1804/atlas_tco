@@ -24,7 +24,7 @@ export default function ProductionLine({ line, summary, locked, running, onEdit 
             <button type="button" key={item.kind} aria-pressed={selected === index} onClick={() => setSelected(index)}
               className="factory-station min-w-0 rounded-sm px-0.5 py-1.5 text-center focus-visible:outline-factory-mint">
               <span className="block text-[11px] font-semibold sm:text-xs">{item.label}</span>
-              <span className="block whitespace-nowrap font-mono text-[9px] opacity-75 sm:text-[10px]">{item.stations}× · {formatShirts(stageCapacity(item))}/h</span>
+              <span className="block whitespace-nowrap text-[10px] tabular-nums sm:text-[11px]">{item.stations}× · {formatShirts(stageCapacity(item))}/h</span>
             </button>
           ))}
         </div>

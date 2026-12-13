@@ -46,7 +46,7 @@ export default function WorkflowControls({ hours, onHours, shifts, onShifts, wag
         <button type="button" onClick={toggleRun} disabled={run.phase === "complete"} className="factory-button border-factory-mint bg-factory-mint font-semibold text-factory-base hover:bg-factory-mint/90">
           <Icon className="h-4 w-4" />{run.phase === "ready" && shifts > 1 ? "Start run" : action}
         </button>
-        <button type="button" onClick={resetRun} disabled={run.phase === "ready"} className="factory-button border-factory-border bg-factory-deck hover:border-factory-muted" title="Reset the shift and keep your production lines">
+        <button type="button" onClick={resetRun} disabled={run.phase === "ready"} className="factory-button border-factory-border bg-factory-deck hover:border-factory-muted" title="Reset the run and keep your setup">
           <RotateCcw className="h-4 w-4" />Reset
         </button>
         {results}
