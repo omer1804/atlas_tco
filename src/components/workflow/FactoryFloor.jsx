@@ -2,7 +2,6 @@ import React from "react";
 import FloorBackdrop from "@/components/workflow/FloorBackdrop";
 import FactoryStage from "@/components/workflow/FactoryStage";
 import BeltCargo from "@/components/workflow/BeltCargo";
-import { activeStations } from "@/components/workflow/productionModel";
 
 export default function FactoryFloor({ line, counts, running, selected }) {
   const centers = line.stages.map((_, index) => 44 + 472 * (index + .5) / line.stages.length);
@@ -14,7 +13,7 @@ export default function FactoryFloor({ line, counts, running, selected }) {
       <FloorBackdrop id={line.id} />
       {belt.slice(0, -1).map((from, index) => {
         const flowing = index === 0 ? running || counts.length > 0 : counts[index - 1] > 0;
-        return flowing && (index > 0 || activeStations(line.stages[0]) > 0)
+        return flowing && (index > 0 || line.stages[0].stations > 0)
           ? <BeltCargo key={from} from={from} to={belt[index + 1]} film={isFilm && index > 0 && index < line.stages.length} index={index} />
           : null;
       })}

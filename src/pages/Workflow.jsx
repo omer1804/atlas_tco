@@ -33,7 +33,7 @@ export default function Workflow() {
           ))}
         </div>
         <p className="border-t border-factory-border py-3 text-xs leading-relaxed text-factory-muted md:max-xl:py-1.5 md:max-xl:leading-snug">
-          Rates are estimates. Staffed stations need one operator each; dryers and shakers run automatically. Labor includes assigned operators even when idle.
+          Capacity estimates use station count × rate per station. Operators affect labor cost only, including idle time.
         </p>
       </div>
     </main>

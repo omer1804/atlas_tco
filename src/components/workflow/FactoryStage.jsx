@@ -1,10 +1,8 @@
 import React from "react";
 import MachineSprite from "@/components/workflow/MachineSprite";
 import OperatorSprite from "@/components/workflow/OperatorSprite";
-import { activeStations } from "@/components/workflow/productionModel";
 
 export default function FactoryStage({ stage, x, selected, supplied, isFilm }) {
-  const poweredStations = activeStations(stage);
   const machineScale = stage.stations === 1 ? 1 : stage.stations === 2 ? 0.62 : 0.45;
   const machineSpacing = stage.stations === 2 ? 41 : 29;
   const crewColumns = Math.min(stage.operators, 6);
@@ -19,9 +17,8 @@ export default function FactoryStage({ stage, x, selected, supplied, isFilm }) {
         const rowStart = i < 3 ? 0 : 3;
         const rowSize = Math.min(3, stage.stations - rowStart);
         const offset = i - rowStart - (rowSize - 1) / 2;
-        const powered = i < poweredStations;
         return <MachineSprite key={i} kind={stage.kind} x={x + offset * machineSpacing}
-          y={rowStart ? 76 : 100} scale={machineScale} powered={powered} working={powered && supplied} />;
+          y={rowStart ? 76 : 100} scale={machineScale} working={supplied} />;
       })}
       {Array.from({ length: stage.operators }, (_, i) => {
         const rowStart = i < 6 ? 0 : 6;
@@ -29,7 +26,7 @@ export default function FactoryStage({ stage, x, selected, supplied, isFilm }) {
         const offset = i - rowStart - (rowSize - 1) / 2;
         const y = rowStart ? 143 : stage.operators > 6 ? 124 : 129;
         return <OperatorSprite key={i} x={x + offset * crewSpacing} y={y} scale={crewScale}
-          direction={offset < 0 ? 1 : -1} active={supplied && i < poweredStations} />;
+          direction={offset < 0 ? 1 : -1} active={supplied && i < stage.stations} />;
       })}
     </g>
   );

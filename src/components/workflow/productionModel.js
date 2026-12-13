@@ -24,12 +24,8 @@ export function createLine(tech) {
   };
 }
 
-export function activeStations(stage) {
-  return stage.staffed ? Math.min(stage.stations, stage.operators) : stage.stations;
-}
-
 export function stageCapacity(stage) {
-  return activeStations(stage) * stage.rate;
+  return stage.stations * stage.rate;
 }
 
 const EPSILON = 1e-7;
@@ -39,7 +35,7 @@ const EPSILON = 1e-7;
 export function scheduleLine(line, duration) {
   let arrivals = null;
   return line.stages.map((stage) => {
-    const parallel = activeStations(stage);
+    const parallel = stage.stations;
     const departures = [];
     if (parallel > 0) {
       const cycle = 3600 / stage.rate;
