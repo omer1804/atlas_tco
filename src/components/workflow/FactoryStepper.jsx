@@ -10,7 +10,7 @@ export default function FactoryStepper({ label, value, min, max, onChange }) {
           onClick={() => onChange(value - 1)} className="factory-step-button">
           <Minus className="h-3.5 w-3.5" />
         </button>
-        <span className="font-mono tabular-nums">{value}</span>
+        <span className="font-sans tabular-nums">{value}</span>
         <button type="button" aria-label={`Increase ${label.toLowerCase()}`} disabled={value >= max}
           onClick={() => onChange(value + 1)} className="factory-step-button">
           <Plus className="h-3.5 w-3.5" />

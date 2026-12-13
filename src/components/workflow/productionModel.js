@@ -1,4 +1,3 @@
-export const MAX_LINES = 6;
 export const MAX_STATIONS = 6;
 export const MAX_OPERATORS = 12;
 
@@ -17,9 +16,9 @@ export const TECHNOLOGIES = {
   },
 };
 
-export function createLine(tech, number) {
+export function createLine(tech) {
   return {
-    id: `${tech}-${number}`, number,
+    id: `${tech}-1`,
     stages: TECHNOLOGIES[tech].stages.map(([kind, label, rate, staffed]) =>
       ({ kind, label, rate, staffed, stations: 1, operators: staffed ? 1 : 0 })),
   };
@@ -57,6 +56,10 @@ export function scheduleLine(line, duration) {
   });
 }
 
+export function buildSchedules(lines, duration) {
+  return Object.fromEntries(Object.entries(lines).map(([tech, line]) => [tech, scheduleLine(line, duration)]));
+}
+
 function countByTime(timestamps, time) {
   let low = 0;
   let high = timestamps.length;
@@ -77,6 +80,27 @@ export function summarizeLine(line, schedule, elapsed) {
     operators,
     capacity: Math.min(...line.stages.map(stageCapacity)),
   };
+}
+
+export function laborCost(operators, wage, seconds) {
+  return operators * wage * (seconds / 3600);
+}
+
+export function shiftResults(lines, schedules, shiftDuration, shifts, wage) {
+  function period(start, end) {
+    return Object.fromEntries(Object.entries(lines).map(([tech, line]) => {
+      const schedule = schedules[tech];
+      const { shirts, operators } = summarizeLine(line, schedule, end);
+      const alreadyFinished = start > 0 ? countByTime(schedule.at(-1), start) : 0;
+      return [tech, { shirts: shirts - alreadyFinished, labor: laborCost(operators, wage, end - start) }];
+    }));
+  }
+
+  const rows = shifts === 1 ? [] : Array.from({ length: shifts }, (_, index) => ({
+    label: `Shift ${index + 1}`,
+    values: period(index * shiftDuration, (index + 1) * shiftDuration),
+  }));
+  return [...rows, { label: "Total", values: period(0, shifts * shiftDuration), total: true }];
 }
 
 export const formatShirts = new Intl.NumberFormat(undefined, { maximumFractionDigits: 1 }).format;

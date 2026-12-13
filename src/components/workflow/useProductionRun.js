@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { scheduleLine } from "@/components/workflow/productionModel";
+import { buildSchedules } from "@/components/workflow/productionModel";
 
-const READY = { phase: "ready", elapsed: 0, schedules: {} };
+const READY = { phase: "ready", elapsed: 0, schedules: null };
 
-export default function useProductionRun(lines, shiftHours) {
-  const duration = shiftHours * 3600;
+export default function useProductionRun(lines, shiftHours, shifts) {
+  const shiftDuration = shiftHours * 3600;
+  const duration = shiftDuration * shifts;
   const [speed, setSpeed] = useState(300);
   const [run, setRun] = useState(READY);
 
@@ -26,9 +27,7 @@ export default function useProductionRun(lines, shiftHours) {
 
   function toggleRun() {
     if (run.phase === "ready") {
-      const schedules = Object.fromEntries(Object.values(lines).flat().map((line) =>
-        [line.id, scheduleLine(line, duration)]));
-      setRun({ phase: "running", elapsed: 0, schedules });
+      setRun({ phase: "running", elapsed: 0, schedules: buildSchedules(lines, duration) });
     } else if (run.phase !== "complete") {
       setRun((current) => ({ ...current, phase: current.phase === "running" ? "paused" : "running" }));
     }
@@ -36,5 +35,5 @@ export default function useProductionRun(lines, shiftHours) {
 
   function resetRun() { setRun(READY); }
 
-  return { run, duration, speed, setSpeed, toggleRun, resetRun };
+  return { run, duration, shiftDuration, speed, setSpeed, toggleRun, resetRun };
 }

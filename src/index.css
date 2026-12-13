@@ -90,22 +90,19 @@
 
   :root, .dark {
     --font-display: "Pixelify Sans", ui-monospace, monospace;
-    --factory-base: 215 30% 9%;
-    --factory-surface: 213 26% 13%;
-    --factory-deck: 213 23% 17%;
-    --factory-border: 210 22% 26%;
-    --factory-ink: 44 42% 91%;
-    --factory-muted: 208 17% 70%;
-    --factory-mint: 163 73% 66%;
-    --factory-amber: 40 96% 65%;
+    --factory-base: 0 0% 100%;
+    --factory-surface: 0 0% 100%;
+    --factory-deck: 210 28% 96%;
+    --factory-border: 213 21% 85%;
+    --factory-ink: 217 33% 16%;
+    --factory-muted: 215 17% 40%;
+    --factory-mint: 161 65% 27%;
+    --factory-amber: 33 90% 27%;
   }
 }
 
 @layer components {
-  .factory-lab {
-    color-scheme: dark;
-    background-image: radial-gradient(ellipse at top, hsl(var(--factory-mint) / .075), transparent 38rem);
-  }
+  .factory-lab { color-scheme: light; }
   .factory-header {
     background-image: repeating-linear-gradient(135deg, hsl(var(--factory-mint) / .22) 0 5px, transparent 5px 10px);
     background-size: 6rem 2px;
@@ -114,6 +111,8 @@
   }
   .factory-side { --factory-tech: var(--factory-mint); border-top-color: hsl(var(--factory-tech) / .65); }
   .factory-side[data-tech="dtf"] { --factory-tech: var(--factory-amber); }
+  .factory-side .factory-floor { --factory-tech: 163 68% 63%; }
+  .factory-side[data-tech="dtf"] .factory-floor { --factory-tech: 40 85% 63%; }
   .factory-input {
     @apply h-9 min-w-0 rounded-sm border border-factory-border bg-factory-base px-2 text-sm text-factory-ink focus-visible:outline focus-visible:outline-1 focus-visible:outline-factory-mint disabled:opacity-60;
   }
@@ -129,8 +128,8 @@
   .factory-station[aria-pressed="true"] {
     @apply border-factory-tech/30 bg-factory-tech/10 text-factory-tech;
   }
-  .factory-progress { appearance: none; display: block; width: 100%; height: .375rem; background-color: hsl(var(--factory-base)); }
-  .factory-progress::-webkit-progress-bar { background-color: hsl(var(--factory-base)); }
+  .factory-progress { appearance: none; display: block; width: 100%; height: .375rem; background-color: hsl(var(--factory-deck)); }
+  .factory-progress::-webkit-progress-bar { background-color: hsl(var(--factory-deck)); }
   .factory-progress::-webkit-progress-value { background-color: hsl(var(--factory-mint)); }
   .factory-progress::-moz-progress-bar { background-color: hsl(var(--factory-mint)); }
   .factory-cargo-motion { animation: factory-belt 3.4s linear infinite paused; }

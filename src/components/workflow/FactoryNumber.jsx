@@ -6,7 +6,7 @@ export default function FactoryNumber({ label, value, onChange, min, max, step =
     <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-factory-muted">
       {label}
       <input
-        type="number" className="factory-input w-full font-mono tabular-nums" value={draft ?? value}
+        type="number" className="factory-input w-full tabular-nums" value={draft ?? value}
         min={min} max={max} step={step}
         onChange={(event) => {
           const number = event.target.valueAsNumber;

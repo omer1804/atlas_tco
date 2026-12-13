@@ -1,20 +1,19 @@
 import React, { useState } from "react";
-import { Users, X } from "lucide-react";
+import { Users } from "lucide-react";
 import FactoryFloor from "@/components/workflow/FactoryFloor";
 import StationSettings from "@/components/workflow/StationSettings";
 import { formatShirts, stageCapacity } from "@/components/workflow/productionModel";
 
-export default function ProductionLine({ line, summary, locked, running, onEdit, onRemove }) {
+export default function ProductionLine({ line, summary, locked, running, onEdit }) {
   const [selected, setSelected] = useState(0);
   const stage = line.stages[selected];
   return (
     <article className="min-w-0 rounded-sm border border-factory-border bg-factory-base/40 p-2.5 sm:p-3">
       <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Line {String(line.number).padStart(2, "0")}</h3>
+        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Production line</h3>
         <div className="flex items-center gap-2 text-[11px] text-factory-muted sm:gap-3">
           <span>{formatShirts(summary.shirts)} made</span><span>{formatShirts(summary.capacity)} / hr capacity</span>
           <span className="inline-flex items-center gap-1" aria-label={`${summary.operators} assigned operators`}><Users className="h-3.5 w-3.5" aria-hidden="true" />{summary.operators}</span>
-          {onRemove && <button type="button" onClick={onRemove} disabled={locked} aria-label={`Remove line ${line.number}`} title="Remove line" className="factory-step-button"><X className="h-3.5 w-3.5" /></button>}
         </div>
       </div>
       <div className="overflow-hidden rounded-sm border border-factory-border bg-factory-base">
