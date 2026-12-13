@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Users } from "lucide-react";
 import FactoryFloor from "@/components/workflow/FactoryFloor";
+import StationSelector from "@/components/workflow/StationSelector";
 import StationSettings from "@/components/workflow/StationSettings";
 import { formatShirts, stageCapacity } from "@/components/workflow/productionModel";
 
@@ -8,26 +9,19 @@ export default function ProductionLine({ line, summary, locked, running, onEdit 
   const [selected, setSelected] = useState(0);
   const stage = line.stages[selected];
   return (
-    <article className="min-w-0 rounded-sm border border-factory-border bg-factory-base/40 p-2.5 sm:p-3">
-      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-        <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.14em]">Production line</h3>
-        <div className="flex items-center gap-2 text-[11px] text-factory-muted sm:gap-3">
-          <span>{formatShirts(summary.shirts)} made</span><span>{formatShirts(summary.capacity)} / hr capacity</span>
-          <span className="inline-flex items-center gap-1" aria-label={`${summary.operators} assigned operators`}><Users className="h-3.5 w-3.5" aria-hidden="true" />{summary.operators}</span>
+    <article className="min-w-0 rounded-sm border border-factory-border bg-factory-base/40 p-2.5 sm:p-3 md:max-xl:border-0 md:max-xl:p-0">
+      <div className="mb-2.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 md:max-xl:mb-1.5">
+        <h3 className="text-xs font-semibold">Stations</h3>
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs tabular-nums text-factory-muted">
+          <span>{formatShirts(summary.capacity)} shirts/hr capacity</span>
+          <span className="inline-flex items-center gap-1 font-medium text-factory-ink">
+            <Users className="h-3.5 w-3.5 text-factory-tech" aria-hidden="true" />{summary.operators} {summary.operators === 1 ? "operator" : "operators"} assigned
+          </span>
         </div>
       </div>
-      <div className="overflow-hidden rounded-sm border border-factory-border bg-factory-base">
-        <FactoryFloor line={line} counts={summary.counts} running={running} />
-        <div className="grid gap-0.5 border-t border-factory-border bg-factory-deck px-1 py-1.5 sm:px-[5%]"
-          style={{ gridTemplateColumns: `repeat(${line.stages.length}, minmax(0, 1fr))` }}>
-          {line.stages.map((item, index) => (
-            <button type="button" key={item.kind} aria-pressed={selected === index} onClick={() => setSelected(index)}
-              className="factory-station min-w-0 rounded-sm px-0.5 py-1.5 text-center focus-visible:outline-factory-mint">
-              <span className="block text-[11px] font-semibold sm:text-xs">{item.label}</span>
-              <span className="block whitespace-nowrap text-[10px] tabular-nums sm:text-[11px]">{item.stations}× · {formatShirts(stageCapacity(item))}/h</span>
-            </button>
-          ))}
-        </div>
+      <div className="rounded-sm border border-factory-border bg-factory-base">
+        <FactoryFloor line={line} counts={summary.counts} running={running} selected={selected} />
+        <StationSelector stages={line.stages} selected={selected} onSelect={setSelected} />
       </div>
       <StationSettings key={stage.kind} stage={stage} disabled={locked} isBottleneck={stageCapacity(stage) === summary.capacity}
         onEdit={(field, value) => onEdit(selected, field, value)} />

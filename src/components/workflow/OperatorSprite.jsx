@@ -2,7 +2,7 @@ import React from "react";
 
 export default function OperatorSprite({ x, active }) {
   return (
-    <g transform={`translate(${x} 126)`} opacity={active ? 1 : .72}>
+    <g transform={`translate(${x} 129) scale(1.3)`} opacity={active ? 1 : .9}>
       <path fill="#162528" d="M-7 6H7l4 4H-4z" />
       <g className={active ? "factory-worker-active" : undefined}>
         <path fill="#cba365" d="M-4-9h8v7h-8z" />

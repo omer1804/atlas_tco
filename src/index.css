@@ -120,13 +120,13 @@
     @apply inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border px-2.5 text-xs font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-factory-mint disabled:cursor-not-allowed disabled:opacity-50 sm:px-3;
   }
   .factory-step-button {
-    @apply inline-grid h-6 w-6 shrink-0 place-items-center rounded-sm text-factory-muted hover:bg-factory-deck hover:text-factory-ink focus-visible:outline-factory-mint disabled:cursor-not-allowed disabled:opacity-40;
+    @apply inline-grid h-7 w-7 shrink-0 place-items-center rounded-sm border border-factory-border bg-factory-deck text-factory-ink focus-visible:outline-factory-mint enabled:hover:border-factory-tech enabled:hover:text-factory-tech disabled:cursor-not-allowed disabled:opacity-40;
   }
   .factory-station {
-    @apply border border-transparent text-factory-muted hover:text-factory-ink;
+    @apply border border-transparent text-factory-muted hover:border-factory-border hover:bg-factory-base hover:text-factory-ink;
   }
   .factory-station[aria-pressed="true"] {
-    @apply border-factory-tech/30 bg-factory-tech/10 text-factory-tech;
+    @apply border-factory-tech/60 bg-factory-tech/10 text-factory-tech;
   }
   .factory-progress { appearance: none; display: block; width: 100%; height: .375rem; background-color: hsl(var(--factory-deck)); }
   .factory-progress::-webkit-progress-bar { background-color: hsl(var(--factory-deck)); }

@@ -14,8 +14,8 @@ export default function WorkflowControls({ hours, onHours, shifts, onShifts, wag
   const [status, action, Icon] = PHASES[run.phase];
   const currentShift = Math.min(shifts, 1 + Math.floor(run.elapsed / shiftDuration));
   return (
-    <section aria-label="Shift controls" className="grid items-center gap-x-6 gap-y-4 rounded-sm border border-factory-border bg-factory-surface px-4 py-4 sm:grid-cols-2 sm:px-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)_auto]">
-      <fieldset aria-label="Shift assumptions" disabled={run.phase !== "ready"} className="grid grid-cols-3 items-end gap-3">
+    <section aria-label="Shift controls" className="grid items-center gap-x-6 gap-y-4 rounded-sm border border-factory-border bg-factory-surface px-4 py-4 sm:grid-cols-2 sm:px-5 md:max-xl:gap-3 md:max-xl:px-3 md:max-xl:py-2 min-[880px]:max-xl:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_auto] xl:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)_auto]">
+      <fieldset aria-label="Shift assumptions" disabled={run.phase !== "ready"} className="grid min-w-0 grid-cols-3 items-end gap-3 md:max-xl:grid-cols-[0.65fr_1fr_1.15fr] md:max-xl:gap-2">
         <label className="flex min-w-0 flex-col gap-1.5 text-xs font-medium text-factory-muted">
           Shifts
           <select value={shifts} onChange={(event) => onShifts(Number(event.target.value))} className="factory-input w-full tabular-nums">
@@ -23,9 +23,9 @@ export default function WorkflowControls({ hours, onHours, shifts, onShifts, wag
           </select>
         </label>
         <FactoryNumber label="Hours per shift" value={hours} onChange={onHours} min={0.25} max={24} step={0.25} />
-        <FactoryNumber label="Labor per hour (USD)" value={wage} onChange={onWage} min={0} max={1000} step={0.5} />
+        <FactoryNumber label="Labor (USD/hr)" value={wage} onChange={onWage} min={0} max={1000} step={0.5} />
       </fieldset>
-      <div className="min-w-0 space-y-2">
+      <div className="min-w-0 space-y-2 md:max-xl:space-y-1">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="font-medium text-factory-muted">Shift progress</span>
           <span className="flex items-center gap-1.5 font-mono uppercase tracking-wide text-factory-mint"><i className="h-1.5 w-1.5 bg-current" aria-hidden="true" />{status}</span>
@@ -36,7 +36,7 @@ export default function WorkflowControls({ hours, onHours, shifts, onShifts, wag
           {shifts > 1 && <span>Shift {currentShift} of {shifts}</span>}
         </p>
       </div>
-      <div className="flex flex-wrap items-end gap-2 sm:col-span-2 xl:col-span-1">
+      <div className="flex flex-wrap items-end gap-2 sm:col-span-2 md:max-xl:gap-1.5 min-[880px]:col-span-1">
         <label className="flex flex-col gap-1.5 text-xs font-medium text-factory-muted">
           Speed
           <select value={speed} onChange={(event) => setSpeed(Number(event.target.value))} className="factory-input font-mono">
