@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { ChevronDown, ChevronUp, Download } from "lucide-react";
 import { exportSystemsToCSV } from "../utils/exportToExcel";
 import CurrencySelector from "../components/tco/CurrencySelector";
@@ -146,6 +147,7 @@ export default function Comparison() {
           <div>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Technology Comparison</h1>
             <p className="text-sm text-slate-500 mt-0.5">Kornit Digital vs. DTF vs. Screen Printing · TCO per Impression</p>
+            <Link to="/Workflow" className="mt-1 inline-block text-xs text-blue-500 hover:underline">→ Workflow Simulator</Link>
           </div>
           <div className="flex items-center gap-3 flex-wrap justify-end">
             <CurrencySelector />

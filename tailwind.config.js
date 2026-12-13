@@ -4,12 +4,24 @@ module.exports = {
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		fontFamily: { display: 'var(--font-display)' },
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			factory: {
+  				base: 'hsl(var(--factory-base) / <alpha-value>)',
+  				surface: 'hsl(var(--factory-surface) / <alpha-value>)',
+  				deck: 'hsl(var(--factory-deck) / <alpha-value>)',
+  				border: 'hsl(var(--factory-border) / <alpha-value>)',
+  				ink: 'hsl(var(--factory-ink) / <alpha-value>)',
+  				muted: 'hsl(var(--factory-muted) / <alpha-value>)',
+  				mint: 'hsl(var(--factory-mint) / <alpha-value>)',
+  				amber: 'hsl(var(--factory-amber) / <alpha-value>)',
+  				tech: 'hsl(var(--factory-tech) / <alpha-value>)',
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {

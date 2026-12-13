@@ -64,7 +64,10 @@ export default function Dashboard() {
           <div>
             <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Atlas TCO Analyzer</h1>
             <p className="text-sm text-slate-500 mt-0.5">5-Year Total Cost of Ownership · Standard Electricity</p>
-            <Link to="/Comparison" className="text-xs text-blue-500 hover:underline mt-1 inline-block">→ Compare vs DTF &amp; Screen</Link>
+            <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+              <Link to="/Comparison" className="text-xs text-blue-500 hover:underline">→ Compare vs DTF &amp; Screen</Link>
+              <Link to="/Workflow" className="text-xs text-blue-500 hover:underline">→ Workflow Simulator</Link>
+            </div>
           </div>
           <div className="flex items-center gap-3 flex-wrap justify-end">
             <CurrencySelector />

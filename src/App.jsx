@@ -12,6 +12,7 @@ import { CurrencyProvider } from './lib/CurrencyContext';
 import { useEffect, useRef } from 'react';
 import { logUsageEvent } from '@/lib/usageTracking';
 // Add page imports here
+import Workflow from '@/pages/Workflow';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin, user } = useAuth();
@@ -57,6 +58,7 @@ const AuthenticatedApp = () => {
       <Route path="/" element={<Navigate to="/Dashboard" replace />} />
       <Route path="/Dashboard" element={<Dashboard />} />
       <Route path="/Comparison" element={<Comparison />} />
+      <Route path="/Workflow" element={<Workflow />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
     </PasswordGate>
