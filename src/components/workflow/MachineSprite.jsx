@@ -1,9 +1,10 @@
 import React from "react";
 import MachineBody from "@/components/workflow/MachineBody";
+import { MACHINE_Y } from "@/components/workflow/factoryFloorLayout";
 
 export default function MachineSprite({ kind, x, working }) {
   return (
-    <g transform={`translate(${x} 100)`}>
+    <g transform={`translate(${x} ${MACHINE_Y})`}>
       <g className="factory-machine-arrival">
         <path fill="#101b20" opacity=".75" d="M-27 0h51l10 9h-48z" />
         <MachineBody kind={kind} />

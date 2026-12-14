@@ -132,15 +132,17 @@
   .factory-progress::-webkit-progress-bar { background-color: hsl(var(--factory-deck)); }
   .factory-progress::-webkit-progress-value { background-color: hsl(var(--factory-mint)); }
   .factory-progress::-moz-progress-bar { background-color: hsl(var(--factory-mint)); }
-  .factory-cargo-motion { animation: factory-belt 3.4s linear infinite paused; }
+  .factory-cargo-motion { animation: factory-belt 1.6s linear infinite paused; }
   .factory-machine-arrival { animation: factory-machine-arrive .48s steps(7, end) both; }
   .factory-machine-indicator { animation: factory-machine-signal .8s steps(2, jump-none) infinite alternate paused; }
-  .factory-worker-arrival { animation: factory-worker-arrive .78s steps(9, end) both; }
   .factory-worker-step { animation: factory-worker-stride .13s steps(2, jump-none) 6 alternate; }
   .factory-worker-step-return { animation-direction: alternate-reverse; }
   .factory-worker-patrol {
-    animation: factory-worker-patrol var(--patrol-duration) linear infinite paused;
-    animation-delay: var(--patrol-delay);
+    offset-anchor: 0px 0px;
+    offset-rotate: 0deg;
+    offset-distance: var(--patrol-start);
+    animation: factory-worker-patrol var(--patrol-duration) linear var(--patrol-delay) infinite paused,
+               factory-worker-arrive .78s steps(9, end);
   }
   .factory-worker-reach { animation: factory-worker-reach .48s steps(3, end) infinite alternate paused; }
   .factory-floor[data-running="true"] :is(.factory-cargo-motion, .factory-machine-indicator, .factory-worker-patrol, .factory-worker-reach) { animation-play-state: running; }
@@ -148,9 +150,8 @@
 }
 
 @keyframes factory-belt {
-  0% { transform: translateX(0); opacity: 0; }
-  13%, 88% { opacity: 1; }
-  100% { transform: translateX(var(--belt-distance)); opacity: 0; }
+  from { transform: translateX(0); }
+  to { transform: translateX(var(--belt-distance)); }
 }
 @keyframes factory-machine-arrive {
   from { transform: translateY(-9px); opacity: 0; }
@@ -158,18 +159,16 @@
 }
 @keyframes factory-machine-signal { to { opacity: .35; } }
 @keyframes factory-worker-arrive {
-  from { transform: translateY(var(--worker-entry)); opacity: 0; }
+  from { offset-distance: calc(var(--patrol-start) - 14px); opacity: 0; }
   30% { opacity: 1; }
-  to { transform: translateY(0); opacity: 1; }
+  to { offset-distance: var(--patrol-start); opacity: 1; }
 }
 @keyframes factory-worker-stride { to { transform: translate(-1px, -2px); } }
 @keyframes factory-worker-patrol {
-  0%, 100% { transform: translate(var(--patrol-left), var(--patrol-front)); }
-  25% { transform: translate(var(--patrol-right), var(--patrol-front)); }
-  50% { transform: translate(var(--patrol-right), var(--patrol-rear)); }
-  75% { transform: translate(var(--patrol-left), var(--patrol-rear)); }
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
 }
 @keyframes factory-worker-reach { to { transform: translate(2px, -3px); } }
 @media (prefers-reduced-motion: reduce) {
-  .factory-floor :is(.factory-cargo-motion, .factory-machine-arrival, .factory-machine-indicator, .factory-worker-arrival, .factory-worker-step, .factory-worker-patrol, .factory-worker-reach) { animation: none; }
+  .factory-floor :is(.factory-cargo-motion, .factory-machine-arrival, .factory-machine-indicator, .factory-worker-step, .factory-worker-patrol, .factory-worker-reach) { animation: none; }
 }
