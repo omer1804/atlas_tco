@@ -138,9 +138,13 @@
   .factory-worker-arrival { animation: factory-worker-arrive .78s steps(9, end) both; }
   .factory-worker-step { animation: factory-worker-stride .13s steps(2, jump-none) 6 alternate; }
   .factory-worker-step-return { animation-direction: alternate-reverse; }
-  .factory-worker-active { animation: factory-worker-pace 1.15s steps(6, end) infinite alternate paused; }
+  .factory-worker-patrol {
+    animation: factory-worker-patrol var(--patrol-duration) linear infinite paused;
+    animation-delay: var(--patrol-delay);
+  }
   .factory-worker-reach { animation: factory-worker-reach .48s steps(3, end) infinite alternate paused; }
-  .factory-floor[data-running="true"] :is(.factory-cargo-motion, .factory-machine-indicator, .factory-worker-active, .factory-worker-reach) { animation-play-state: running; }
+  .factory-floor[data-running="true"] :is(.factory-cargo-motion, .factory-machine-indicator, .factory-worker-patrol, .factory-worker-reach) { animation-play-state: running; }
+  .factory-floor[data-running="true"] .factory-worker-step { animation-iteration-count: infinite; }
 }
 
 @keyframes factory-belt {
@@ -154,16 +158,18 @@
 }
 @keyframes factory-machine-signal { to { opacity: .35; } }
 @keyframes factory-worker-arrive {
-  from { transform: translate(var(--worker-entry), 4px); opacity: 0; }
+  from { transform: translateY(var(--worker-entry)); opacity: 0; }
   30% { opacity: 1; }
-  to { transform: translate(0, 0); opacity: 1; }
+  to { transform: translateY(0); opacity: 1; }
 }
 @keyframes factory-worker-stride { to { transform: translate(-1px, -2px); } }
-@keyframes factory-worker-pace {
-  0%, 20% { transform: translate(0, 0); }
-  80%, 100% { transform: translate(var(--worker-pace), -1px); }
+@keyframes factory-worker-patrol {
+  0%, 100% { transform: translate(var(--patrol-left), var(--patrol-front)); }
+  25% { transform: translate(var(--patrol-right), var(--patrol-front)); }
+  50% { transform: translate(var(--patrol-right), var(--patrol-rear)); }
+  75% { transform: translate(var(--patrol-left), var(--patrol-rear)); }
 }
 @keyframes factory-worker-reach { to { transform: translate(2px, -3px); } }
 @media (prefers-reduced-motion: reduce) {
-  .factory-floor :is(.factory-cargo-motion, .factory-machine-arrival, .factory-machine-indicator, .factory-worker-arrival, .factory-worker-step, .factory-worker-active, .factory-worker-reach) { animation: none; }
+  .factory-floor :is(.factory-cargo-motion, .factory-machine-arrival, .factory-machine-indicator, .factory-worker-arrival, .factory-worker-step, .factory-worker-patrol, .factory-worker-reach) { animation: none; }
 }

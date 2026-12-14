@@ -1,6 +1,9 @@
 import React from "react";
 
-export default function FloorBackdrop({ id }) {
+export default function FloorBackdrop({ id, width, centers }) {
+  const span = width - 12;
+  const belt = width - 78;
+  const posts = Array.from({ length: 6 }, (_, i) => `M${Math.round(45 + (width - 94) * i / 5)} 15h6v12h-6z`).join("");
   return (
     <>
       <defs>
@@ -15,21 +18,24 @@ export default function FloorBackdrop({ id }) {
           <path fill="#dfb965" d="M0 0h6v12H0z" /><path fill="#89938e" d="M6 0h6v12H6z" />
         </pattern>
       </defs>
-      <path fill="#f5f6f2" d="M0 0h560v166H0z" />
-      <path fill={`url(#${id}-tiles)`} d="M6 30h548v125H6z" />
-      <path fill="#c5ceca" d="M6 8h548v22H6z" /><path fill="#dde3df" d="M6 8h548v3H6z" />
-      <path fill="#b5c0ba" d="M6 27h548v7H6zM6 153h548v6H6z" />
-      <path fill="#edf0eb" d="M20 18h520v3H20z" /><path fill="#9faeaa" d="M20 21h520v3H20z" />
-      <path fill="#a0b0ac" d="M45 15h6v12h-6zM127 15h6v12h-6zM216 15h6v12h-6zM337 15h6v12h-6zM425 15h6v12h-6zM511 15h6v12h-6z" />
-      <path fill={`url(#${id}-hazard)`} d="M10 39h34v5H10zM516 39h34v5h-34zM10 143h58v6H10zM492 143h58v6h-58z" />
-      <path d="M56 49h448M75 142h410" stroke="#6a837e" strokeWidth="1" strokeDasharray="5 5" opacity=".45" />
-      <path fill="#202d32" d="M39 90h482v24H39zM46 112h7v10h-7zM150 112h7v10h-7zM403 112h7v10h-7zM507 112h7v10h-7z" />
-      <path fill={`url(#${id}-rollers)`} d="M41 91h478v18H41z" />
-      <path fill="#71838a" d="M39 87h482v3H39zM39 109h482v3H39z" /><path fill="#394b53" d="M39 90h482v2H39zM39 112h482v2H39z" />
+      <rect fill="#f5f6f2" width={width} height="166" />
+      <rect fill={`url(#${id}-tiles)`} x="6" y="30" width={span} height="125" />
+      <path fill="#c5ceca" d={`M6 8h${span}v22H6z`} /><path fill="#dde3df" d={`M6 8h${span}v3H6z`} />
+      <path fill="#b5c0ba" d={`M6 27h${span}v7H6zM6 153h${span}v6H6z`} />
+      <path fill="#edf0eb" d={`M20 18h${width - 40}v3H20z`} /><path fill="#9faeaa" d={`M20 21h${width - 40}v3H20z`} />
+      <path fill="#a0b0ac" d={posts} />
+      <path fill={`url(#${id}-hazard)`} d={`M10 39h34v5H10zM${width - 44} 39h34v5h-34zM10 143h58v6H10zM${width - 68} 143h58v6h-58z`} />
+      <path d={`M56 49H${width - 56}M75 142H${width - 75}`} stroke="#6a837e" strokeWidth="1" strokeDasharray="5 5" opacity=".45" />
+      <path fill="#202d32" d={`M39 90h${belt}v24H39zM46 112h7v10h-7zM${Math.round(width * .27)} 112h7v10h-7zM${Math.round(width * .72)} 112h7v10h-7zM${width - 53} 112h7v10h-7z`} />
+      <rect fill={`url(#${id}-rollers)`} x="41" y="91" width={belt - 4} height="18" />
+      <path fill="#71838a" d={`M39 87h${belt}v3H39zM39 109h${belt}v3H39z`} /><path fill="#394b53" d={`M39 90h${belt}v2H39zM39 112h${belt}v2H39z`} />
       <path fill="#496157" d="M12 90h33v22H12z" /><path fill="#77a995" d="M12 85h33v6H12zM15 95h4v14h-4zM39 95h4v14h-4z" />
-      <path fill="#695132" d="M515 91h33v21h-33z" /><path fill="#af8550" d="M515 85h33v6h-33zM519 94h4v15h-4zM541 94h4v15h-4z" />
-      <path fill="#4b3730" d="M23 64h23v17H23zM516 117h23v15h-23z" /><path fill="#a47b53" d="M23 60h23v7H23zM516 114h23v7h-23z" />
-      <path fill="#697b79" d="M93 146h3v3h-3zM188 146h3v3h-3zM278 146h3v3h-3zM369 146h3v3h-3zM464 146h3v3h-3z" />
+      <path fill="#4b3730" d="M23 64h23v17H23z" /><path fill="#a47b53" d="M23 60h23v7H23z" />
+      <g transform={`translate(${width - 45} 0)`}>
+        <path fill="#695132" d="M0 91h33v21H0z" /><path fill="#af8550" d="M0 85h33v6H0zM4 94h4v15H4zM26 94h4v15h-4z" />
+        <path fill="#4b3730" d="M1 117h23v15H1z" /><path fill="#a47b53" d="M1 114h23v7H1z" />
+      </g>
+      <path fill="#697b79" d={centers.map((x) => `M${Math.round(x) - 1} 146h3v3h-3z`).join("")} />
     </>
   );
 }
