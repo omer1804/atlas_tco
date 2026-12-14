@@ -132,7 +132,7 @@
   .factory-progress::-webkit-progress-bar { background-color: hsl(var(--factory-deck)); }
   .factory-progress::-webkit-progress-value { background-color: hsl(var(--factory-mint)); }
   .factory-progress::-moz-progress-bar { background-color: hsl(var(--factory-mint)); }
-  .factory-cargo-motion { animation: factory-belt 1.6s linear infinite paused; }
+  .factory-cargo-motion { animation: factory-belt 2.2s linear infinite paused; }
   .factory-machine-arrival { animation: factory-machine-arrive .48s steps(7, end) both; }
   .factory-machine-indicator { animation: factory-machine-signal .8s steps(2, jump-none) infinite alternate paused; }
   .factory-worker-step { animation: factory-worker-stride .13s steps(2, jump-none) 6 alternate; }
