@@ -4,14 +4,14 @@ export const MAX_OPERATORS = 12;
 export const TECHNOLOGIES = {
   dtg: {
     name: "DTG", description: "Direct-to-garment",
-    stages: [["printer", "Printer", 103, true], ["dryer", "Dryer", 120, false]],
+    stages: [["printer", "Printer", 103, 1], ["dryer", "Dryer", 120, 0]],
   },
   dtf: {
     name: "DTF", description: "Direct-to-film",
     stages: [
-      ["printer", "Printer", 80, true], ["shaker", "Shaker", 120, false],
-      ["cutting", "Cutting", 100, true], ["sorting", "Sorting", 120, true],
-      ["pressing", "Pressing", 60, true],
+      ["printer", "Printer", 80, 1], ["shaker", "Shaker", 120, 0],
+      ["cutting", "Cutting", 100, 1], ["sorting", "Sorting", 120, 1],
+      ["pressing", "Pressing", 60, 1],
     ],
   },
 };
@@ -19,8 +19,8 @@ export const TECHNOLOGIES = {
 export function createLine(tech) {
   return {
     id: `${tech}-1`,
-    stages: TECHNOLOGIES[tech].stages.map(([kind, label, rate, staffed]) =>
-      ({ kind, label, rate, staffed, stations: 1, operators: staffed ? 1 : 0 })),
+    stages: TECHNOLOGIES[tech].stages.map(([kind, label, rate, operators]) =>
+      ({ kind, label, rate, stations: 1, operators })),
   };
 }
 

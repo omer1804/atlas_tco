@@ -1,5 +1,5 @@
 import React from "react";
-import { Cog, Users, Zap } from "lucide-react";
+import { Cog, Users } from "lucide-react";
 import FactoryNumber from "@/components/workflow/FactoryNumber";
 import FactoryStepper from "@/components/workflow/FactoryStepper";
 import { MAX_OPERATORS, MAX_STATIONS } from "@/components/workflow/productionModel";
@@ -13,14 +13,8 @@ export default function StationSettings({ stage, isBottleneck, disabled, onEdit 
       </div>
       <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-3">
         <FactoryStepper label="Stations" icon={Cog} value={stage.stations} min={1} max={MAX_STATIONS} onChange={(value) => onEdit("stations", value)} />
-        {stage.staffed ? (
-          <FactoryStepper label="Operators" icon={Users} value={stage.operators} min={0} max={MAX_OPERATORS} onChange={(value) => onEdit("operators", value)} />
-        ) : (
-          <div className="space-y-1.5">
-            <p className="flex items-center gap-1.5 text-xs font-semibold"><Users className="h-3.5 w-3.5 text-factory-tech" aria-hidden="true" />Operators</p>
-            <p className="factory-input flex items-center gap-1.5" title="No operator needed"><Zap className="h-3.5 w-3.5 shrink-0 text-factory-tech" aria-hidden="true" />Automatic</p>
-          </div>
-        )}
+        <FactoryStepper label="Operators" icon={Users} value={stage.operators} min={0} max={MAX_OPERATORS} zeroLabel="Automatic"
+          onChange={(value) => onEdit("operators", value)} />
         <FactoryNumber label="Shirts/hr per station" value={stage.rate} min={1} max={1000} onChange={(value) => onEdit("rate", value)} />
       </div>
     </fieldset>
