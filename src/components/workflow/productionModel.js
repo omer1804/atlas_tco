@@ -1,26 +1,40 @@
 export const MAX_STATIONS = 6;
 export const MAX_OPERATORS = 12;
 
+// [kind, label, shirts/hr per station, default operators, sprite]
 export const TECHNOLOGIES = {
   dtg: {
     name: "DTG", description: "Direct-to-garment",
-    stages: [["printer", "Printer", 103, 1], ["dryer", "Dryer", 120, 0]],
+    models: [
+      { id: "atlas", name: "Atlas MAX", stages: [
+        ["printer", "Printer", 103, 1, "printer-atlas"], ["dryer", "Dryer", 120, 0, "dryer"],
+      ] },
+      { id: "apollo", name: "Kornit Apollo", stages: [
+        ["printer", "Printer", 103, 1, "printer-apollo"],
+      ] },
+    ],
   },
   dtf: {
     name: "DTF", description: "Direct-to-film",
-    stages: [
-      ["printer", "Printer", 80, 1], ["shaker", "Shaker", 120, 0],
-      ["cutting", "Cutting", 100, 1], ["sorting", "Sorting", 120, 1],
-      ["pressing", "Pressing", 60, 1],
+    models: [
+      { id: "r2r", name: "R2R film", stages: [
+        ["printer", "Printer", 80, 1, "printer-r2r"], ["shaker", "Shaker", 120, 0, "shaker"],
+        ["cutting", "Cutting", 100, 1, "cutting"], ["sorting", "Sorting", 120, 1, "sorting"],
+        ["pressing", "Pressing", 60, 1, "pressing"],
+      ] },
     ],
   },
 };
 
-export function createLine(tech) {
+export function createLine(tech, modelId) {
+  const models = TECHNOLOGIES[tech].models;
+  const model = models.find((candidate) => candidate.id === modelId) ?? models[0];
   return {
     id: `${tech}-1`,
-    stages: TECHNOLOGIES[tech].stages.map(([kind, label, rate, operators]) =>
-      ({ kind, label, rate, stations: 1, operators })),
+    tech,
+    model: model.id,
+    stages: model.stages.map(([kind, label, rate, operators, sprite]) =>
+      ({ kind, label, rate, sprite: sprite ?? kind, stations: 1, operators })),
   };
 }
 

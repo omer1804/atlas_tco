@@ -2,11 +2,50 @@ import React from "react";
 
 export default function MachineBody({ kind }) {
   switch (kind) {
-    case "printer": return <>
-      <path fill="#364854" d="M-26-23h52v25h-52zM-22 2h7v5h-7zm34 0h7v5h-7z" />
-      <path fill="#c4d3d5" d="M-26-23l7-8h43l2 8zM-26-23h52v5h-52z" />
-      <path fill="#788f95" d="M-25-18h50v16h-50z" /><path fill="#25343a" d="M-18-17h31v13h-31z" />
-      <path fill="#5d7981" d="M-15-14h25v2h-25z" /><path fill="#e2ebd8" d="M-11-11H5v6h-16z" /><path fill="currentColor" d="M-7-10h4v3h-4zM18-14h4v4h-4z" /><path fill="#283943" d="M17-8h6v4h-6z" />
+    // Kornit Atlas MAX: cabinet with a sloped hood, front platen and a side control screen.
+    case "printer-atlas": return <>
+      <path fill="#364854" d="M-26-31h52v31h-52z" />
+      <path fill="#c4d3d5" d="M-26-31l9-8h36l4 8zM-26-31h52v3h-52z" />
+      <path fill="#f0a23c" d="M-25-28h50v2h-50z" />
+      <path fill="#788f95" d="M-24-25h48v12h-48z" />
+      <path fill="#25343a" d="M-22-23h25v10h-25z" />
+      <path fill="#8fa6a8" d="M-19-21h19v2h-19zM-19-17h13v2h-13z" />
+      <path fill="#25343a" d="M14-23h9v8h-9z" />
+      <path fill="#7fe3d0" d="M15-22h7v5h-7z" />
+      <path fill="currentColor" d="M16-14h5v2h-5z" />
+      <path fill="#e2ebd8" d="M-21-10h26v8h-26z" />
+      <path fill="#c6d2c4" d="M-21-4h26v2h-26z" />
+      <path fill="#25343a" d="M-23 0h7v4h-7zm33 0h7v4h-7z" />
+    </>;
+    // Kornit Apollo: one long inline press with the curing tunnel built in at its end.
+    case "printer-apollo": return <>
+      <path fill="#3b4a56" d="M-26-20h52v20h-52z" />
+      <path fill="#8fa6a8" d="M-26-20h52v3h-52z" />
+      <path fill="#c4d3d5" d="M-26-27h30v7h-30z" />
+      <path fill="#f0a23c" d="M-25-26h28v2h-28z" />
+      <path fill="#25343a" d="M-23-16h12v7h-12z" />
+      <path fill="#7fe3d0" d="M-22-15h10v4h-10z" />
+      <path fill="#5a6b72" d="M6-40h20v40h-20z" />
+      <path fill="#c4d3d5" d="M4-40h24v3h-24z" />
+      <path fill="#25343a" d="M10-18h12v16h-12z" />
+      <path fill="#ffb457" d="M11-11h10v3h-10z" />
+      <path fill="#f4bb77" d="M12-6h8v2h-8z" />
+      <path fill="#25343a" d="M-23 0h7v4h-7zm36 0h7v4h-7z" />
+    </>;
+    // Roll-to-roll DTF printer: film feed roll, print bridge and take-up roll.
+    case "printer-r2r": return <>
+      <path fill="#3b4a56" d="M-24-21h46v21h-46z" />
+      <path fill="#8fa6a8" d="M-24-21h46v3h-46z" />
+      <path fill="#d9d3c4" d="M-16-34a9 9 0 1 0 0 18 9 9 0 1 0 0-18z" />
+      <path fill="#6b7a83" d="M-19-28h6v6h-6z" />
+      <path fill="#d9d3c4" d="M17-13a6 6 0 1 0 0 12 6 6 0 1 0 0-12z" />
+      <path fill="#6b7a83" d="M15-9h4v4h-4z" />
+      <path fill="#55666f" d="M-7-29h15v6h-15z" />
+      <path fill="currentColor" d="M-3-27h7v2h-7z" />
+      <path fill="#25343a" d="M-22-17h11v7h-11z" />
+      <path fill="#7fe3d0" d="M-21-16h9v4h-9z" />
+      <path fill="#f0a23c" d="M-24-25h5v4h-5z" />
+      <path d="M-16-24H-7M8-24L17-11" stroke="#e8e2d2" strokeWidth="1.5" fill="none" />
     </>;
     case "dryer": return <>
       <path fill="#463d34" d="M-24-22h48V3h-48z" /><path fill="#e3a95f" d="M-24-22l7-8h36l5 8z" />

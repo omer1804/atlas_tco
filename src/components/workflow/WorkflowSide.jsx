@@ -2,7 +2,7 @@ import React from "react";
 import ProductionLine from "@/components/workflow/ProductionLine";
 import { formatLabor, formatShirts, laborCost, summarizeLine, TECHNOLOGIES } from "@/components/workflow/productionModel";
 
-export default function WorkflowSide({ tech, line, run, wage, editStage }) {
+export default function WorkflowSide({ tech, line, run, wage, editStage, onModel }) {
   const { name, description } = TECHNOLOGIES[tech];
   const locked = run.phase !== "ready";
   const summary = summarizeLine(line, run.schedules?.[tech], run.elapsed);
@@ -26,7 +26,8 @@ export default function WorkflowSide({ tech, line, run, wage, editStage }) {
         ))}
       </dl>
       <div className="p-3 sm:p-4 md:max-xl:p-2">
-        <ProductionLine line={line} summary={summary} locked={locked} running={run.phase === "running"} onEdit={editStage} />
+        <ProductionLine key={line.model} line={line} summary={summary} locked={locked} running={run.phase === "running"}
+          onEdit={editStage} onModel={onModel} />
       </div>
     </section>
   );

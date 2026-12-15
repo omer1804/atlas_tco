@@ -13,7 +13,7 @@ export default function Workflow() {
   const [hours, setHours] = useState(8);
   const [shifts, setShifts] = useState(1);
   const [wage, setWage] = useState(18);
-  const { lines, editStage } = useFactoryLines();
+  const { lines, editStage, selectModel } = useFactoryLines();
   const simulation = useProductionRun(lines, hours, shifts);
   return (
     <main className="factory-lab min-h-screen bg-factory-base text-factory-ink">
@@ -29,7 +29,8 @@ export default function Workflow() {
         <div className="grid gap-4 md:grid-cols-2 md:max-xl:gap-3 xl:gap-5">
           {WORKFLOWS.map((tech) => (
             <WorkflowSide key={tech} tech={tech} line={lines[tech]} run={simulation.run} wage={wage}
-              editStage={(stage, field, value) => editStage(tech, stage, field, value)} />
+              editStage={(stage, field, value) => editStage(tech, stage, field, value)}
+              onModel={(modelId) => selectModel(tech, modelId)} />
           ))}
         </div>
         <p className="border-t border-factory-border py-3 text-xs leading-relaxed text-factory-muted md:max-xl:py-1.5 md:max-xl:leading-snug">

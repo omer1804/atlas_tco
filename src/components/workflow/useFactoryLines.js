@@ -12,5 +12,10 @@ export default function useFactoryLines() {
     });
   }
 
-  return { lines, editStage };
+  // A different printer model changes the stations a line is made of.
+  function selectModel(tech, modelId) {
+    setLines((previous) => ({ ...previous, [tech]: createLine(tech, modelId) }));
+  }
+
+  return { lines, editStage, selectModel };
 }
