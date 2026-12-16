@@ -182,10 +182,9 @@ export default function Comparison() {
               setFabric(f);
               // Polyester prints slower: scale each system's own throughput instead of overwriting it.
               const speed = f === "polyester" ? 90 / 103 : 1;
-              const avgInkLaydown = f === "polyester" ? 6.8 : 4.7;
               setSystemsInputs((prev) => prev.map((s) => {
                 const base = DEFAULT_SYSTEMS.find((d) => d.name === s.name) ?? s;
-                return { ...s, inputs: { ...s.inputs, avgInkLaydown, tpt: Math.round(base.inputs.tpt * speed) } };
+                return { ...s, inputs: { ...s.inputs, avgInkLaydown: f === "polyester" ? 6.8 : base.inputs.avgInkLaydown, tpt: Math.round(base.inputs.tpt * speed) } };
               }));
             }}
             className={`flex-1 py-2.5 rounded-xl border text-sm font-semibold capitalize transition-all ${
