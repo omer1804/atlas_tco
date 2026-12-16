@@ -23,20 +23,20 @@ export default function MachineBody({ kind }) {
       <path fill="#4fd6c0" d="M15-38h10v4H15z" />
       <path fill="#2c3a40" d="M15-33h10v2H15zM15-30h6v1h-6z" />
     </>;
-    // Kornit Apollo: one long inline press with the curing tunnel built in at its end.
+    // Kornit Apollo: one long inline unit, dark panels framed in orange, with a raised bridge.
     case "printer-apollo": return <>
-      <path fill="#3b4a56" d="M-26-20h52v20h-52z" />
-      <path fill="#8fa6a8" d="M-26-20h52v3h-52z" />
-      <path fill="#c4d3d5" d="M-26-27h30v7h-30z" />
-      <path fill="#f0a23c" d="M-25-26h28v2h-28z" />
-      <path fill="#25343a" d="M-23-16h12v7h-12z" />
-      <path fill="#7fe3d0" d="M-22-15h10v4h-10z" />
-      <path fill="#5a6b72" d="M6-40h20v40h-20z" />
-      <path fill="#c4d3d5" d="M4-40h24v3h-24z" />
-      <path fill="#25343a" d="M10-18h12v16h-12z" />
-      <path fill="#ffb457" d="M11-11h10v3h-10z" />
-      <path fill="#f4bb77" d="M12-6h8v2h-8z" />
-      <path fill="#25343a" d="M-23 0h7v4h-7zm36 0h7v4h-7z" />
+      <path fill="#23282e" d="M-27-24h54v26h-54z" />
+      <path fill="#313840" d="M-27-24h54v4h-54z" />
+      <path fill="#161a1f" d="M-24-21h20v18h-20z" />
+      <path fill="#f0a23c" d="M-27-24h5v22h-5z" />
+      <path fill="#3a4149" d="M-23-20h2v16h-2z" />
+      <path fill="#4a545c" d="M-7-33h15v11H-7z" />
+      <path fill="#f0a23c" d="M-7-33h15v2H-7z" />
+      <path fill="#7a868f" d="M-4-28h9v3h-9z" />
+      <path fill="#161a1f" d="M7-21h17v18H7z" />
+      <path fill="#f0a23c" d="M5-24h22v2H5zM5-6h22v2H5zM25-22h2v18h-2z" />
+      <path fill="#2a3138" d="M10-18h5v12h-5zM17-18h5v12h-5z" />
+      <path fill="#1a1f24" d="M-23 2h7v3h-7zM17 2h7v3h-7z" />
     </>;
     // Roll-to-roll DTF printer: film feed roll, print bridge and take-up roll.
     case "printer-r2r": return <>
