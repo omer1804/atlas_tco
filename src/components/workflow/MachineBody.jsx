@@ -2,20 +2,26 @@ import React from "react";
 
 export default function MachineBody({ kind }) {
   switch (kind) {
-    // Kornit Atlas MAX: cabinet with a sloped hood, front platen and a side control screen.
+    // Kornit Atlas MATRIX: dark cabinet, arched blue hood, light platen rail and a side screen.
     case "printer-atlas": return <>
-      <path fill="#364854" d="M-26-31h52v31h-52z" />
-      <path fill="#c4d3d5" d="M-26-31l9-8h36l4 8zM-26-31h52v3h-52z" />
-      <path fill="#f0a23c" d="M-25-28h50v2h-50z" />
-      <path fill="#788f95" d="M-24-25h48v12h-48z" />
-      <path fill="#25343a" d="M-22-23h25v10h-25z" />
-      <path fill="#8fa6a8" d="M-19-21h19v2h-19zM-19-17h13v2h-13z" />
-      <path fill="#25343a" d="M14-23h9v8h-9z" />
-      <path fill="#7fe3d0" d="M15-22h7v5h-7z" />
-      <path fill="currentColor" d="M16-14h5v2h-5z" />
-      <path fill="#e2ebd8" d="M-21-10h26v8h-26z" />
-      <path fill="#c6d2c4" d="M-21-4h26v2h-26z" />
-      <path fill="#25343a" d="M-23 0h7v4h-7zm33 0h7v4h-7z" />
+      <path fill="#2b333a" d="M-26-18h52v21h-52z" />
+      <path fill="#39434b" d="M-25-17h23v17h-23zM2-17h23v17H2z" />
+      <path fill="#1c2329" d="M-1-16h2v16h-2z" />
+      <path fill="#57636b" d="M-14-11h2v7h-2zM12-11h2v7h-2z" />
+      <path fill="#48535b" d="M-26-18h52v3h-52z" />
+      <path fill="#1c2329" d="M-22 3h6v3h-6zM16 3h6v3h-6z" />
+      <path fill="#1a2126" d="M-18-28h26v4h-26z" />
+      <path fill="#e9ece9" d="M-27-24h54v6h-54z" />
+      <path fill="#c3cbc8" d="M-27-19h54v2h-54z" />
+      <path fill="#9fa9a7" d="M-21-22h16v2h-16z" />
+      <path fill="#15191d" d="M-23-43h46v19h-46z" />
+      <path fill="#2b4bff" d="M-23-43h46v4h-46z" />
+      <path fill="#1f3fd8" d="M-23-39h4v15h-4z" />
+      <path fill="#0e1216" d="M-18-38h26v10h-26z" />
+      <path fill="#3d4a52" d="M-17-31h24v2h-24z" />
+      <path fill="#0d1216" d="M13-40h14v13H13z" />
+      <path fill="#4fd6c0" d="M15-38h10v4H15z" />
+      <path fill="#2c3a40" d="M15-33h10v2H15zM15-30h6v1h-6z" />
     </>;
     // Kornit Apollo: one long inline press with the curing tunnel built in at its end.
     case "printer-apollo": return <>

@@ -6,7 +6,7 @@ export const TECHNOLOGIES = {
   dtg: {
     name: "DTG", description: "Direct-to-garment",
     models: [
-      { id: "atlas", name: "Atlas MAX", stages: [
+      { id: "atlas", name: "Atlas MATRIX", stages: [
         ["printer", "Printer", 103, 1, "printer-atlas"], ["dryer", "Dryer", 120, 0, "dryer"],
       ] },
       { id: "apollo", name: "Kornit Apollo", stages: [
